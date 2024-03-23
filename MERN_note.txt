@@ -1,0 +1,21 @@
+
+Dev Script: located in the package.json file. (e.g. "dev": "nodemon server.js") will launch these two scripts when dev is run
+
+Enviorment Variables:
+    We have the portnumber hard encoded. But we could make any constant like this an enviorment variable. The benifit of doing this, is when you eventually push this project to repos like github. The enviorment variables can remain hidden, they're not visible in the code.
+
+    Not a bit deal with port # but, this is a big deal when it comes to database connection strings or authentication secret we do not want these things to be visible
+
+    .env will hold the envioment variables but to access these varaibles we need help from a node package called, dotenv. To install we need to use npm.  
+
+
+    dotenv: is a package that loads envrioment variables from a .env file into the process.env object. Available to us globally in a NodeJS enviorment.
+
+
+Middleware 
+
+    Inside the .use method it'll take in a function with three parameters, "req (obj),res(obj),next(fucntion)". We have to run next at the end of this middleware in order to move onto the next piece of middleware. 
+
+    If we dont use the next function it would never move to the next piece of middleware, "app.get". 
+    
+    With this piece of middleware we want to set up some kind of logger. So that each time we get a request in the console we can log out the path and the request method.

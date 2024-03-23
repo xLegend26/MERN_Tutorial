@@ -1,0 +1,38 @@
+git checkout -b "name"    This is how you change branches. "-b" Creates a new branch.
+
+ git pull orgin main 	  To retrieve changes from a remote repository, you use the pull command
+
+ 						  origin (remote we set up) is the location. Main is the branch
+
+
+git merge master --allow-unrelated-histories -"git merge" used to allow merging two branches that have no common base by default, which led to a brand new history of an existing project created and then get pulled by an unsuspecting maintainer, which allowed an unnecessary parallel history merged into the existing project. The command has been taught not to allow this by default, with an escape hatch --allow-unrelated-histories option to be used in a rare event that merges histories of two projects that started their lives independently.
+
+
+git push orgin new		  This will push 'new' branch to the remote repository
+
+git push origin -u <branch name> will push a local branch into a remote repo
+
+checkout <branch that you want to merge into>
+merge <branch_you_want_to_merge>
+
+git branch rm <branchname>: removes a branch from your local repo
+
+git push <remote> --delete <branch> : removes branch from remote repo
+
+git remote add origin <repo-URL> - add the remote repository. You'll need the URL of the remote repo, as well as a name to reference it locally usually 'origin' 
+
+git remote -v : You can verify that the remote repo has been added usin gthe remote -v command, which list all th remote repos along with their URL.
+
+git checkout -b local-branch-name origin/remote-branch : Create a local tracking branch for any of the fetched remote branches.
+
+
+
+
+Starts a local JSON server
+
+npx json-server --watch data/db.json --port 8000 -starts a local JSON server
+
+
+
+Node:
+npm init -y :creates a package.json file within the directory
