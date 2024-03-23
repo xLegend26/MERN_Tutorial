@@ -15,7 +15,7 @@ git push origin -u <branch name> will push a local branch into a remote repo
 checkout <branch that you want to merge into>
 merge <branch_you_want_to_merge>
 
-git branch rm <branchname>: removes a branch from your local repo
+git branch -d <branchname>: removes a branch from your local repo
 
 git push <remote> --delete <branch> : removes branch from remote repo
 
