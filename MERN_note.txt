@@ -19,3 +19,16 @@ Middleware
     If we dont use the next function it would never move to the next piece of middleware, "app.get". 
     
     With this piece of middleware we want to set up some kind of logger. So that each time we get a request in the console we can log out the path and the request method.
+
+API Endpoints:
+    Routes or API endpoints, are going to interact with the databse using the API to do things like get workouts from the database and send them back to the client, add new workouts, delete them, or update them, etc.
+
+    So for this we need to set up various endpoints, to do this. 
+
+
+    GET '/workouts' -->     Get all workout documents from the DB and send them back in JSON format. 
+    POST '/workouts' -->    Creates a new workout documents in the DB
+    GET  '/workouts/:id' --> This 'id' is a route parameter and would represent the ID of a particular workout.
+    DELETE '/workouts/:id' --> Deletes a single workout
+    PATCH '/workouts/:id' --> Updates a single workout
+    
