@@ -32,3 +32,5 @@ API Endpoints:
     DELETE '/workouts/:id' --> Deletes a single workout
     PATCH '/workouts/:id' --> Updates a single workout
     
+
+    

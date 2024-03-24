@@ -5,23 +5,19 @@ const express = require("express");
 
 //express app
 const app = express();
+const workoutRoutes = require('./routes/workouts')
 
-//middleware. 
-//Inside the .use method it'll take in a function with three parameters, "req (obj),res(obj),next(fucntion)". We have to run next at the end of this middleware in order to move onto the next piece of middleware. 
-//If we dont use the next function it would never move to the next piece of middleware, "app.get". 
-//With this piece of middleware we want to set up some kind of logger. So that each time we get a request in the console we can log out the path and the request method.
-
+//Middleware
+//express.json, Looks at any request coming in and looks for some kind of body or data that we are sending to the server, if it does it parses it. And attaches it to the request object.
+app.use(express.json())
 app.use((req,res,next)=> {
     console.log(req.path, req.method)
     next()
 })
 
-//route handler. '/' is the root. req has information about the request. res which we use to send response back to the browser or client.
-//Routes
-app.get('/',(req,res)=>{
-    //.json sends back a json string for us. Inside there is an object that holds properties. 
-    res.json({mssg: "Welcome to the app"})
-})
+//Routes. Here we have to routes within the workouteRoutes. So to use the route in this app we use 'app.use(workoutRoutes)'. This grabs all of the different routes that we attached to the router, and basically uses it on the app.
+//We also want to only fire these routes when we come to a specific path. So for example we can place in another argument before the workoutRoutes, to speciffy a path. What this means is that when we fire a request to '/api/workouts', then we are going to use the routes within workoutRoutes. Then they become realtive.
+app.use('/api/workouts',workoutRoutes)
 
 
 //listen for requests
