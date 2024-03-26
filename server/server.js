@@ -5,6 +5,7 @@ const express = require("express");
 
 //express app
 const app = express();
+const mongoose = require('mongoose')
 const workoutRoutes = require('./routes/workouts')
 
 //Middleware
@@ -20,10 +21,19 @@ app.use((req,res,next)=> {
 app.use('/api/workouts',workoutRoutes)
 
 
+//Connect to DB. connect() is a async method meaning it takes a little time to do and returns a promise. Think about what we want to do after we connect to the DB. We dont wan't to start listening to request util we connect to the database so we move the app.listen portion into the then().
+mongoose.connect(process.env.MONGO_URI)
+    .then(()=>{
 //listen for requests
 app.listen(process.env.PORT,() => {
-    console.log("Server listening on port 4000")
+    console.log("Connected to DB listening on port:", process.env.PORT);
 })
+    })
+    .catch((err)=>{
+        console.log(err);
+    })
+
+
 
 
 //We have the portnumber hard encoded. But we could make any constant like this an enviorment variable. The benifit of doing this, is when you eventually push this project to repos like github. The enviorment variables can remain hidden, they're not visible in the code.

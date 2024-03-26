@@ -33,4 +33,11 @@ API Endpoints:
     PATCH '/workouts/:id' --> Updates a single workout
     
 
-    
+Mongoose
+    Is known as an ODM library. ODM stands for Object Data Modeling. It basically wraps mongodb in with an extra layer that allows us to use methods to read and write database documents. It also gives us a way to declare models and schemas to ensure a more strict data strcuture.
+    You can make a blog schema with certain properties and if we try and save a blog document to the database without any of these properties mongoose won't let us. 
+    We're also going to use it to connect to the DB in the server.js file
+
+
+Postman
+    when were testing with post request we need to set the body to raw then change it to JSON.
