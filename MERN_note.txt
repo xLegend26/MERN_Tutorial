@@ -33,6 +33,11 @@ API Endpoints:
     PATCH '/workouts/:id' --> Updates a single workout
     
 
+    PATCH:
+        When we send a path request and it find the updateWorkoutfunction where going to send data with that request, much like a post request. And that data is what we're going to update. So we might send a JSON object with a title and reps property, so those two properties would be updated.
+        And the way to access the properties on the request body is with the req.body() method.
+
+
 Mongoose
     Is known as an ODM library. ODM stands for Object Data Modeling. It basically wraps mongodb in with an extra layer that allows us to use methods to read and write database documents. It also gives us a way to declare models and schemas to ensure a more strict data strcuture.
     You can make a blog schema with certain properties and if we try and save a blog document to the database without any of these properties mongoose won't let us. 
@@ -41,3 +46,12 @@ Mongoose
 
 Postman
     when were testing with post request we need to set the body to raw then change it to JSON.
+    
+
+Controllers
+    We want to fill out the rest of the handler function to do things liek get the workouts, delete workouts, and update them. We can write that in the workout routes file as we did for the port request handler in the last branch, but we dont want to do that. 
+    Because this file is to register the different routes, we don't want to bloat it with databse logic and other stuff we might have to do in the handler functions. 
+    
+    So instead we'll create a Controller file which will contain a bunch of controller functions, one for each of the different routes.
+
+
