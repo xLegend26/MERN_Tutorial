@@ -1,0 +1,70 @@
+
+Dev Script: located in the package.json file. (e.g. "dev": "nodemon server.js") will launch these two scripts when dev is run
+
+Enviorment Variables:
+    We have the portnumber hard encoded. But we could make any constant like this an enviorment variable. The benifit of doing this, is when you eventually push this project to repos like github. The enviorment variables can remain hidden, they're not visible in the code.
+
+    Not a bit deal with port # but, this is a big deal when it comes to database connection strings or authentication secret we do not want these things to be visible
+
+    .env will hold the envioment variables but to access these varaibles we need help from a node package called, dotenv. To install we need to use npm.  
+
+
+    dotenv: is a package that loads envrioment variables from a .env file into the process.env object. Available to us globally in a NodeJS enviorment.
+
+
+Middleware 
+
+    Inside the .use method it'll take in a function with three parameters, "req (obj),res(obj),next(fucntion)". We have to run next at the end of this middleware in order to move onto the next piece of middleware. 
+
+    If we dont use the next function it would never move to the next piece of middleware, "app.get". 
+    
+    With this piece of middleware we want to set up some kind of logger. So that each time we get a request in the console we can log out the path and the request method.
+
+API Endpoints:
+    Routes or API endpoints, are going to interact with the databse using the API to do things like get workouts from the database and send them back to the client, add new workouts, delete them, or update them, etc.
+
+    So for this we need to set up various endpoints, to do this. 
+
+
+    GET '/workouts' -->     Get all workout documents from the DB and send them back in JSON format. 
+    POST '/workouts' -->    Creates a new workout documents in the DB
+    GET  '/workouts/:id' --> This 'id' is a route parameter and would represent the ID of a particular workout.
+    DELETE '/workouts/:id' --> Deletes a single workout
+    PATCH '/workouts/:id' --> Updates a single workout
+    
+
+    PATCH:
+        When we send a path request and it find the updateWorkoutfunction where going to send data with that request, much like a post request. And that data is what we're going to update. So we might send a JSON object with a title and reps property, so those two properties would be updated.
+        And the way to access the properties on the request body is with the req.body() method.
+
+
+Mongoose
+    Is known as an ODM library. ODM stands for Object Data Modeling. It basically wraps mongodb in with an extra layer that allows us to use methods to read and write database documents. It also gives us a way to declare models and schemas to ensure a more strict data strcuture.
+    You can make a blog schema with certain properties and if we try and save a blog document to the database without any of these properties mongoose won't let us. 
+    We're also going to use it to connect to the DB in the server.js file
+
+
+Postman
+    when were testing with post request we need to set the body to raw then change it to JSON.
+    
+
+Controllers
+    We want to fill out the rest of the handler function to do things liek get the workouts, delete workouts, and update them. We can write that in the workout routes file as we did for the port request handler in the last branch, but we dont want to do that. 
+    Because this file is to register the different routes, we don't want to bloat it with databse logic and other stuff we might have to do in the handler functions. 
+    
+    So instead we'll create a Controller file which will contain a bunch of controller functions, one for each of the different routes.
+
+
+React
+
+React Router Dom 
+
+    BrowserRouter- encapsualtes everything where going to use in the router.
+
+    Routes - wraps all the individual routes
+
+    Route - create a single route
+
+
+
+    *FOR PROJECT USE THIS APPLICATION AS A TEMPLATE FOR OUR HOME PAGE!!!*
