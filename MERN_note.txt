@@ -55,3 +55,16 @@ Controllers
     So instead we'll create a Controller file which will contain a bunch of controller functions, one for each of the different routes.
 
 
+React
+
+React Router Dom 
+
+    BrowserRouter- encapsualtes everything where going to use in the router.
+
+    Routes - wraps all the individual routes
+
+    Route - create a single route
+
+
+
+    *FOR PROJECT USE THIS APPLICATION AS A TEMPLATE FOR OUR HOME PAGE!!!*
