@@ -68,3 +68,13 @@ React Router Dom
 
 
     *FOR PROJECT USE THIS APPLICATION AS A TEMPLATE FOR OUR HOME PAGE!!!*
+
+
+
+
+ERRORS
+
+Cross-Origin Request Blocked: Basically we're trying to access the back-end server from a different origin server. In our case we have the react app on port 3000 and our server on port 4000. By default those cross origin request from different servers are blocked for security reasons.
+We can get around this while we're developing this applciation:
+    1. We can install a package called cors (cross origin resource sharing) to allow to allow these cross origin requests.
+    2. The second option which is simipler for us while we're developing the react application is to add a proxy field to the frontend package.json file.
