@@ -3,7 +3,7 @@ import {useEffect, useState} from 'react'
 
 //components
 import WorkoutDetails from '../components/WorkoutDetails'
-
+import WorkoutForm from '../components/WorkoutForm';
 const Home = () => {
 
     const [workouts,setWorkouts] = useState(null);
@@ -25,7 +25,7 @@ const Home = () => {
     },[])
     //The dependency array with it being empty it will only fire once. 
     return (
-        <div className="Home">
+        <div className="home">
         <div className='workouts'>
             
             {workouts && workouts.map((workout) =>(
@@ -34,8 +34,8 @@ const Home = () => {
                 //Here we are imputting the workout components into the Home page we need the key prop and we also want to pass in as a prop the actual workout.
                 <WorkoutDetails key={workout._id} workout = {workout}/>
             ))} 
-
-        </div>   
+        </div>  
+        <WorkoutForm/> 
         </div>
     )
 }
