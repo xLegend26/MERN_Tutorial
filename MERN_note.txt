@@ -71,6 +71,18 @@ React Router Dom
 
 
 
+In this section we try to fix our local react state for the workouts is out of sync with with the database collection. So we only see the old workouts until we refresh the page and refetch the data. So we need a way to update the workout state in-
+the homepage. Whenever we add a new workout document. There are a couple of ways to do this:
+
+    Force a refetch of the data whenever we add a new document to update the state, but that would be a bit excessive for fetching just one extra document
+    
+    For this example we'll be updating the state locally whenever we successfully add a new document. We do this using React context. So that we dont have to pass the workout state as props to any component that needs to use it or update it.
+
+    React context is a way that we can provide kind of global states to many different components in the applications. We can then update that state by dispatching actions from those component as well, kinda like redux.
+
+    The global state we'll be working with is the workout data.
+
+
 
 ERRORS
 

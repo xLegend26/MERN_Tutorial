@@ -1,23 +1,22 @@
 //The useEffect hooks fires a function when the component is rendered.And we only need it to fire once when its firs rendered.
-import {useEffect, useState} from 'react'
-
+import {useEffect} from 'react'
+import { useWorkoutContext } from '../hooks/useWorkoutsContext'
 //components
 import WorkoutDetails from '../components/WorkoutDetails'
 import WorkoutForm from '../components/WorkoutForm';
+
 const Home = () => {
 
-    const [workouts,setWorkouts] = useState(null);
+    const {workouts, dispatch } = useWorkoutContext()
 
     useEffect(() => {
     const fetchWorkouts = async () => {
-    //the response constant is using fetch api which needs the URI which is the link to the back end server
     const response = await fetch('/api/workouts') 
-    //Now we need to parse the json from the response object into something we can work with. This parses the json and now the const json will contain an array of workout objects
     const json = await response.json()
 
     //next we want to check if the response is OK!. We only want to do this if the repsonse is okay because if there is some kind of error and we dont get the data back then we dont want to do what were going to do in here. Which is updating states
     if (response.ok){
-        setWorkouts(json)
+        dispatch({type:'SET_WORKOUTS', payload: json})
     }
     }
 

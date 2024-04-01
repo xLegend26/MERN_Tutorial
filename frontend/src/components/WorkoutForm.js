@@ -1,6 +1,10 @@
 import { useState } from "react"
+import { useWorkoutContext } from '../hooks/useWorkoutsContext'
+
+
 
 const WorkoutForm = () => {
+const {dispatch} = useWorkoutContext()
 const [title , setTitle] = useState('')
 const [reps , setReps] = useState('')
 const [load , setLoad] = useState('')
@@ -33,6 +37,7 @@ const handleSubmit = async (e) => {
         setReps('')
         setError(null)
         console.log('new workout added',json)
+        dispatch({type:"CREATE_WORKOUT", payload: json})
     }
 }
 
