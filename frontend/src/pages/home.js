@@ -21,7 +21,8 @@ const Home = () => {
     }
 
     fetchWorkouts()
-    },[])
+    //Since inside this useEffect hook we use the dispatch function. It is kind of an external function thats not defined anywhere inside useEffect(). So when we use external fucntion or dependancies then we have to declare it within the dependancy array.
+    },[dispatch])
     //The dependency array with it being empty it will only fire once. 
     return (
         <div className="home">

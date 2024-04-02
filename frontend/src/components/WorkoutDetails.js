@@ -1,5 +1,7 @@
 //imports
 import { useWorkoutContext } from '../hooks/useWorkoutsContext'
+//date fns
+import {formatDistanceToNow} from 'date-fns/formatDistanceToNow'
 
 //here we can destrucutre from the props the props that we pass through the workout
 const WorkoutDetails = ({workout}) => {
@@ -24,8 +26,8 @@ const handleClick = async () => {
             <h4>{workout.title}</h4>
             <p><strong>Load in (kg): </strong>{workout.load}</p>
             <p><strong>Reps: </strong>{workout.reps}</p>
-            <p><strong>Workout created at: </strong>{workout.createdAt}</p>
-            <span onClick={handleClick}>delete</span>
+            <p><strong>{formatDistanceToNow(new Date(workout.createdAt),{ addSuffix: true })}</strong></p>
+            <span onClick={handleClick} className='material-symbols-outlined'>delete</span>
         </div>
     )
 }
