@@ -14,9 +14,17 @@ export const workoutsReducer = (state, action) => {
                 //as well '...' spreads the current state.workouts property. Remember that this state.workouts is the previous state and the workouts would be an array of preexisting workout objects. So we're taking all of those and putting those in the array as well.
                 workouts:[action.payload, ...state.workouts]
             }
+        case "DELETE_WORKOUT":
+            return {
+                //Here we are going to filter through the current workouts on the current state. Before we make this change. So we fire a function for each workout and we return true if we want that workout-
+                //to remain in the new array, and we return false if we want to take it out of the new array. Each time we fire the function we have access to each individual workoout in this workout array (w). 
+                //So now we can use that to check if the id of that workout is equal to the one that we want to delete. 
+                //'state' the previous state. 'workouts' is the workouts array then filter(w) through the workouts.
+                workouts: state.workouts.filter((w) => w._id !== action.payload._id)
+            }
         default:
             return state
-    }
+    }       
 }
 
 //create a context react component. Destrcuture the children property from the props in this components. The children prop represent whatever components or template the WorkoutContextProvider is wrapping around.

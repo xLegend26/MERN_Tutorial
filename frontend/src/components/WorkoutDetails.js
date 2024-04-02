@@ -1,11 +1,31 @@
+//imports
+import { useWorkoutContext } from '../hooks/useWorkoutsContext'
+
 //here we can destrucutre from the props the props that we pass through the workout
 const WorkoutDetails = ({workout}) => {
+//grab dispatch function
+const {dispatch} = useWorkoutContext()
+//This handleClick function will communicate with the API
+const handleClick = async () => {
+    const response = await fetch('/api/workouts/' + workout._id, {
+        method:'DELETE'
+    })
+    //when we get a response it comes back in json data. And that json data in the case of the delete request is gonna be the document that was just deleted.
+    const json = await response.json()
+
+    if(response.ok){
+        //dispatch an action.The type in this case will be DELETE_WORKOUT and the payload will be the workout we want to delete from the state. In thiscase it will be json.
+        dispatch({type:"DELETE_WORKOUT",payload:json})
+    }
+}
+
     return (
         <div className="workout-details">
             <h4>{workout.title}</h4>
             <p><strong>Load in (kg): </strong>{workout.load}</p>
             <p><strong>Reps: </strong>{workout.reps}</p>
             <p><strong>Workout created at: </strong>{workout.createdAt}</p>
+            <span onClick={handleClick}>delete</span>
         </div>
     )
 }
