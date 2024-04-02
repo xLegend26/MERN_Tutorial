@@ -34,6 +34,23 @@ const getWorkout = async (req,res) => {
 const createWorkout = async (req,res) => {
     //Grabbing the properties from the request body 
      const {title,load,reps} = req.body
+
+    let emptyFields = []
+
+    if(!title){
+        emptyFields.push('title')
+    }
+    if(!load){
+        emptyFields.push('load')
+    }
+    if(!reps){
+        emptyFields.push('reps')
+    }
+    if(emptyFields.length > 0){
+        //json is an object with a field called error
+        return res.status(400).json({error:"please fill in all the fields", emptyFields})
+    }
+
     //creating a new workout document  to the dB 
      try {
          const workout = await Workout.create({title,load,reps})

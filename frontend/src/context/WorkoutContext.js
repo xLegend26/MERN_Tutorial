@@ -20,7 +20,7 @@ export const workoutsReducer = (state, action) => {
                 //to remain in the new array, and we return false if we want to take it out of the new array. Each time we fire the function we have access to each individual workoout in this workout array (w). 
                 //So now we can use that to check if the id of that workout is equal to the one that we want to delete. 
                 //'state' the previous state. 'workouts' is the workouts array then filter(w) through the workouts.
-                workouts: state.workouts.filter((w) => w._id !== action.payload._id)
+                workouts: state.workouts.filter( w => w._id !== action.payload._id)
             }
         default:
             return state
